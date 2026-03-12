@@ -1,0 +1,494 @@
+[
+    {
+        "id": "390a4aec5baa559c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1d3aa8898c35a0fb",
+        "type": "mqtt in",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "topic": "home/esp32/state",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "1889ade0a1e00edf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 20,
+        "wires": [
+            [
+                "54e0fc68eca337e0"
+            ]
+        ]
+    },
+    {
+        "id": "54e0fc68eca337e0",
+        "type": "function",
+        "z": "390a4aec5baa559c",
+        "name": "function 1",
+        "func": "if (msg.payload.led === \"ON\") {\n    msg.payload = true;\n} else {\n    msg.payload = false;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 20,
+        "wires": [
+            [
+                "9335ebac2f88d987"
+            ]
+        ]
+    },
+    {
+        "id": "9335ebac2f88d987",
+        "type": "ui_led",
+        "z": "390a4aec5baa559c",
+        "order": 0,
+        "group": "66db0d6147ac1ac5",
+        "width": 0,
+        "height": 0,
+        "label": "Status",
+        "labelPlacement": "left",
+        "labelAlignment": "center",
+        "colorForValue": [
+            {
+                "color": "#ffffff",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 510,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "ec7338c6a583b60b",
+        "type": "ui_button",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "66db0d6147ac1ac5",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 50,
+        "y": 160,
+        "wires": [
+            [
+                "7aac71ea5159b8b3"
+            ]
+        ]
+    },
+    {
+        "id": "e934f98163d1c536",
+        "type": "ui_button",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "66db0d6147ac1ac5",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 50,
+        "y": 80,
+        "wires": [
+            [
+                "7aac71ea5159b8b3"
+            ]
+        ]
+    },
+    {
+        "id": "7aac71ea5159b8b3",
+        "type": "function",
+        "z": "390a4aec5baa559c",
+        "name": "function 2",
+        "func": "msg.payload = { led: msg.payload };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 120,
+        "wires": [
+            [
+                "9008ff25449a76a0"
+            ]
+        ]
+    },
+    {
+        "id": "9008ff25449a76a0",
+        "type": "mqtt out",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "topic": "home/esp32/cmd",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "1889ade0a1e00edf",
+        "x": 470,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "6341f7793f389e97",
+        "type": "mqtt in",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "topic": "home/esp32/sensor",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "1889ade0a1e00edf",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 300,
+        "wires": [
+            [
+                "017163415ca0efcb",
+                "149f94826f973bbe"
+            ]
+        ]
+    },
+    {
+        "id": "017163415ca0efcb",
+        "type": "change",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temp",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 240,
+        "wires": [
+            [
+                "730e4f5ee9aa07ab",
+                "3a1f946090f37b37"
+            ]
+        ]
+    },
+    {
+        "id": "149f94826f973bbe",
+        "type": "change",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.hum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 360,
+        "wires": [
+            [
+                "b36aedf225f71f25",
+                "6647b19db11af85a"
+            ]
+        ]
+    },
+    {
+        "id": "b36aedf225f71f25",
+        "type": "ui_gauge",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "25d827e9867cdb56",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "60",
+        "diff": false,
+        "className": "",
+        "x": 520,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "730e4f5ee9aa07ab",
+        "type": "ui_gauge",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "25d827e9867cdb56",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "25",
+        "seg2": "34",
+        "diff": false,
+        "className": "",
+        "x": 530,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "6647b19db11af85a",
+        "type": "ui_chart",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "480f861a112624e1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Humidity",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "20",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 520,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3a1f946090f37b37",
+        "type": "ui_chart",
+        "z": "390a4aec5baa559c",
+        "name": "",
+        "group": "480f861a112624e1",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "Temperature",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "20",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "1",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 530,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1889ade0a1e00edf",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Rpi",
+        "broker": "localhost",
+        "port": "8883",
+        "tls": "4573c4a09abbd839",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "66db0d6147ac1ac5",
+        "type": "ui_group",
+        "name": "Controls",
+        "tab": "6b9be453d6e0a1b1",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "25d827e9867cdb56",
+        "type": "ui_group",
+        "name": "Gauges",
+        "tab": "6b9be453d6e0a1b1",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "480f861a112624e1",
+        "type": "ui_group",
+        "name": "Table",
+        "tab": "6b9be453d6e0a1b1",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4573c4a09abbd839",
+        "type": "tls-config",
+        "name": "RPi TLS",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "rpi_ca.crt",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "6b9be453d6e0a1b1",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "16c5bf2aa50d491e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-ui-led": "0.4.11",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
